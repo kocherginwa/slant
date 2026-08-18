@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="pageTitle">Slant for innovation</title>
+    <link rel="icon" type="image/png" href="slant_logo.png">
+    <link rel="stylesheet" href="style.css">
+    <!-- Using Google Fonts for Montserrat and Roboto -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="site-header" id="top">
+        <div class="container navbar">
+            <a href="#top" class="brand-logo">SLANT</a>
+            <div class="navbar-controls">
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item"><a href="#top" class="active" data-i18n="navHome">Home</a></li>
+                    <li class="nav-item"><a href="#bio" data-i18n="navBio">Bio</a></li>
+                    <li class="nav-item"><a href="#future" data-i18n="navFuture">Future</a></li>
+                    <li class="nav-item"><a href="#social" data-i18n="navSocial">Social</a></li>
+                </ul>
+                <div class="lang-switch" id="langSwitch"></div>
+                <div class="hamburger" id="hamburgerBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Page Layout -->
+    <div class="container main-layout">
+        
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <section>
+                <h1 data-i18n="heroTitle">Aspiration for beauty inspired by nature</h1>
+                <p data-i18n="heroSubtitle">With a slant for innovation, creativity, networking, and growth.</p>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="bio">
+                <div class="picture-frame profile-frame" id="profileFrame">
+                    <img src="vadym.jpg" alt="Vadym" class="profile-pic">
+                    <div class="box bio-box">
+                        <h2 class="card-header" data-i18n="bioHeading">Bio</h2>
+                        <p data-i18n-html="bioTextHtml">I am a product enthusiast, seasoned manager and former entrepreneur.<br>
+                        After building and running businesses in other countries I am keen and eager to learn from scratch how to do it in Poland.<br>
+                        My interest and focus is in enterprise resources management, investment, AI, and early kids education.<br>
+                        I like when people surrounding me prosper and give back to their local communities.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Buttons Section -->
+            <section class="box temp-hidden">
+                <h2 class="card-header" data-i18n="buttonsHeading">Buttons</h2>
+                <p data-i18n="buttonsText">Stylish buttons with gradient backgrounds and soft shadows.</p>
+                <button class="btn btn-primary" data-i18n="btnPrimary">Primary Action</button>
+                <button class="btn btn-secondary" data-i18n="btnSecondary">Secondary Action</button>
+            </section>
+
+            <!-- Form Elements Section -->
+            <section class="card temp-hidden">
+                <h2 class="card-header" data-i18n="formHeading">Form Controls</h2>
+                <form>
+                    <div class="form-group">
+                        <label for="fullName" class="form-label" data-i18n="labelFullName">Full Name</label>
+                        <input type="text" id="fullName" class="form-control" placeholder="e.g., John Doe" data-i18n-placeholder="placeholderFullName">
+                    </div>
+                    <div class="form-group">
+                        <label for="message" class="form-label" data-i18n="labelMessage">Message</label>
+                        <textarea id="message" class="form-control" rows="4" placeholder="Your message here..." data-i18n-placeholder="placeholderMessage"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <p class="form-label" data-i18n="labelPreferences">Preferences</p>
+                        <label class="custom-control">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            <span data-i18n="subscribeNewsletter">Subscribe to newsletter</span>
+                        </label>
+                        <label class="custom-control">
+                            <input type="checkbox">
+                            <span class="checkmark"></span>
+                            <span data-i18n="agreeTerms">I agree to terms</span>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <p class="form-label" data-i18n="labelAccountType">Account Type</p>
+                        <label class="custom-control">
+                            <input type="radio" name="accountType" checked>
+                            <span class="checkmark"></span>
+                            <span data-i18n="accountPersonal">Personal</span>
+                        </label>
+                        <label class="custom-control">
+                            <input type="radio" name="accountType">
+                            <span class="checkmark"></span>
+                            <span data-i18n="accountBusiness">Business</span>
+                        </label>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Picture Frame Section -->
+            <section id="future">
+                <h2 data-i18n="futureHeading">The Future belongs to you</h2>
+                <div class="picture-frame">
+                    <video controls>
+                        <source src="parpvideo.mp4" type="video/mp4">
+                        <span data-i18n="videoFallback">Your browser does not support the video tag.</span>
+                    </video>
+                </div>
+                <div class="picture-frame">
+                    <img src="https://via.placeholder.com/600x300/4CAF50/FFFFFF?text=Nature+Inspired+Image" alt="Placeholder Image" class="hidden-placeholder" data-i18n-alt="placeholderImgAlt">
+                    <img src="slant.png" alt="Slant" height="100">
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Sidebar Area -->
+        <aside class="sidebar">
+            
+            <!-- Login Component -->
+            <div class="card login-box temp-hidden">
+                <h3 class="card-header" data-i18n="loginHeading">Member Login</h3>
+                <form>
+                    <div class="form-group">
+                        <input type="email" class="form-control" placeholder="Email Address" data-i18n-placeholder="placeholderEmail">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" class="form-control" placeholder="Password" data-i18n-placeholder="placeholderPassword">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="btnLogin">Login</button>
+                    <p style="margin-top: 16px; font-size: 0.9rem;"><a href="#" data-i18n="forgotPassword">Forgot password?</a></p>
+                </form>
+            </div>
+
+            <!-- Side Box Info -->
+            <div class="box temp-hidden" id="whyChooseUsBox">
+                <h4 data-i18n="whyHeading">Why Choose Us?</h4>
+                <p data-i18n="whyText">Our design philosophy is rooted in nature, providing a calming and intuitive user experience across all devices.</p>
+                <ul>
+                    <li data-i18n="whyItem1">Responsive Design</li>
+                    <li data-i18n="whyItem2">Eco-friendly Theme</li>
+                    <li data-i18n="whyItem3">Clean Components</li>
+                </ul>
+            </div>
+
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="social">
+        <div class="container">
+            <!-- Add your social profile URLs to the href attributes below -->
+            <ul class="social-links">
+                <li>
+                    <a href="https://www.linkedin.com/in/kocherginva" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.6h.05c.53-1 1.83-2.1 3.77-2.1 4.03 0 4.78 2.6 4.78 6.1V21h-4v-5.8c0-1.4-.03-3.2-2-3.2-2 0-2.3 1.5-2.3 3.1V21h-4V9Z"/></svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://github.com/kocherginwa" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .26.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.facebook.com/vadym.kochergin" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>
+                    </a>
+                </li>
+            </ul>
+            <ul class="footer-links">
+                <li><a href="#" data-i18n="footerPrivacy">Privacy Policy</a></li>
+                <li><a href="#" data-i18n="footerTerms">Terms of Service</a></li>
+                <li><a href="#" data-i18n="footerContact">Contact Us</a></li>
+            </ul>
+            <p>&copy; <span id="currentYear"></span> Slant. <span data-i18n="footerRights">All rights reserved.</span></p>
+        </div>
+    </footer>
+
+    <!-- Simple script for hamburger menu toggle -->
+    <script>
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburgerBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Translations: add a new language by adding another entry here (a matching button is created automatically).
+        const translations = {
+            en: {
+                _label: 'EN',
+                pageTitle: 'Slant for innovation',
+                navHome: 'Home', navBio: 'Bio', navFuture: 'Future', navSocial: 'Social',
+                heroTitle: 'Aspiration for beauty inspired by nature',
+                heroSubtitle: 'With a slant for innovation, creativity, networking, and growth.',
+                bioHeading: 'Bio',
+                bioTextHtml: 'I am a product enthusiast, seasoned manager and former entrepreneur.<br>\n                        After building and running businesses in other countries I am keen and eager to learn from scratch how to do it in Poland.<br>\n                        My interest and focus is in enterprise resources management, investment, AI, and early kids education.<br>\n                        I like when people surrounding me prosper and give back to their local communities.',
+                buttonsHeading: 'Buttons',
+                buttonsText: 'Stylish buttons with gradient backgrounds and soft shadows.',
+                btnPrimary: 'Primary Action', btnSecondary: 'Secondary Action',
+                formHeading: 'Form Controls',
+                labelFullName: 'Full Name', placeholderFullName: 'e.g., John Doe',
+                labelMessage: 'Message', placeholderMessage: 'Your message here...',
+                labelPreferences: 'Preferences', subscribeNewsletter: 'Subscribe to newsletter', agreeTerms: 'I agree to terms',
+                labelAccountType: 'Account Type', accountPersonal: 'Personal', accountBusiness: 'Business',
+                futureHeading: 'The Future belongs to you',
+                videoFallback: 'Your browser does not support the video tag.',
+                placeholderImgAlt: 'Placeholder Image',
+                loginHeading: 'Member Login',
+                placeholderEmail: 'Email Address', placeholderPassword: 'Password',
+                btnLogin: 'Login', forgotPassword: 'Forgot password?',
+                whyHeading: 'Why Choose Us?',
+                whyText: 'Our design philosophy is rooted in nature, providing a calming and intuitive user experience across all devices.',
+                whyItem1: 'Responsive Design', whyItem2: 'Eco-friendly Theme', whyItem3: 'Clean Components',
+                footerPrivacy: 'Privacy Policy', footerTerms: 'Terms of Service', footerContact: 'Contact Us',
+                footerRights: 'All rights reserved.'
+            },
+            pl: {
+                _label: 'PL',
+                pageTitle: 'Slant dla innowacji',
+                navHome: 'Strona główna', navBio: 'Biografia', navFuture: 'Przyszłość', navSocial: 'Media społecznościowe',
+                heroTitle: 'Aspiracja do piękna inspirowanego naturą',
+                heroSubtitle: 'Ze skłonnością do innowacji, kreatywności, budowania relacji i rozwoju.',
+                bioHeading: 'Biografia',
+                bioTextHtml: 'Jestem entuzjastą produktów, doświadczonym menedżerem i byłym przedsiębiorcą.<br>\n                        Po zbudowaniu i prowadzeniu firm w innych krajach chcę z zapałem nauczyć się od podstaw, jak robić to w Polsce.<br>\n                        Moje zainteresowania i skupienie koncentrują się na zarządzaniu zasobami przedsiębiorstwa, inwestycjach, sztucznej inteligencji oraz wczesnej edukacji dzieci.<br>\n                        Lubię, gdy ludzie wokół mnie prosperują i oddają coś swoim lokalnym społecznościom.',
+                buttonsHeading: 'Przyciski',
+                buttonsText: 'Stylowe przyciski z gradientowym tłem i miękkimi cieniami.',
+                btnPrimary: 'Akcja główna', btnSecondary: 'Akcja dodatkowa',
+                formHeading: 'Formularz',
+                labelFullName: 'Imię i nazwisko', placeholderFullName: 'np. Jan Kowalski',
+                labelMessage: 'Wiadomość', placeholderMessage: 'Twoja wiadomość tutaj...',
+                labelPreferences: 'Preferencje', subscribeNewsletter: 'Zapisz się do newslettera', agreeTerms: 'Akceptuję regulamin',
+                labelAccountType: 'Typ konta', accountPersonal: 'Prywatne', accountBusiness: 'Firmowe',
+                futureHeading: 'Przyszłość należy do ciebie',
+                videoFallback: 'Twoja przeglądarka nie obsługuje znacznika wideo.',
+                placeholderImgAlt: 'Obraz zastępczy',
+                loginHeading: 'Logowanie użytkownika',
+                placeholderEmail: 'Adres e-mail', placeholderPassword: 'Hasło',
+                btnLogin: 'Zaloguj się', forgotPassword: 'Zapomniałeś hasła?',
+                whyHeading: 'Dlaczego my?',
+                whyText: 'Nasza filozofia projektowania czerpie z natury, zapewniając spokojne i intuicyjne doświadczenie użytkownika na wszystkich urządzeniach.',
+                whyItem1: 'Responsywny design', whyItem2: 'Ekologiczny motyw', whyItem3: 'Przejrzyste komponenty',
+                footerPrivacy: 'Polityka prywatności', footerTerms: 'Regulamin', footerContact: 'Kontakt',
+                footerRights: 'Wszelkie prawa zastrzeżone.'
+            }
+        };
+
+        const langSwitch = document.getElementById('langSwitch');
+        const langButtons = [];
+
+        function applyTranslations(lang) {
+            const dict = translations[lang] || translations.en;
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) el.textContent = dict[key];
+            });
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (dict[key] !== undefined) el.innerHTML = dict[key];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key] !== undefined) el.placeholder = dict[key];
+            });
+            document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+                const key = el.getAttribute('data-i18n-alt');
+                if (dict[key] !== undefined) el.alt = dict[key];
+            });
+
+            langButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
+            localStorage.setItem('siteLang', lang);
+        }
+
+        // Build one button per language in `translations`, so adding a language is just adding a dictionary entry.
+        Object.keys(translations).forEach(code => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'lang-btn';
+            btn.dataset.lang = code;
+            btn.textContent = translations[code]._label;
+            btn.addEventListener('click', () => applyTranslations(code));
+            langSwitch.appendChild(btn);
+            langButtons.push(btn);
+        });
+
+        const savedLang = localStorage.getItem('siteLang');
+        const browserLang = (navigator.language || 'en').slice(0, 2);
+        applyTranslations(translations[savedLang] ? savedLang : (translations[browserLang] ? browserLang : 'en'));
+
+        // Clicking the logo has the same effect as clicking the Home menu item
+        const navLinks = document.querySelectorAll('.nav-item a');
+        const homeLink = document.querySelector('.nav-item a[href="#top"]');
+        const brandLogo = document.querySelector('.brand-logo');
+
+        function activateLink(link) {
+            navLinks.forEach(a => a.classList.remove('active'));
+            link.classList.add('active');
+        }
+
+        // #top targets the sticky header, whose bounding rect is always at the viewport top once stuck,
+        // so the browser's native anchor jump thinks no scrolling is needed. Scroll explicitly instead.
+        function goHome(event) {
+            event.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            activateLink(homeLink);
+        }
+
+        navLinks.forEach(link => {
+            if (link === homeLink) {
+                link.addEventListener('click', goHome);
+            } else {
+                link.addEventListener('click', () => activateLink(link));
+            }
+        });
+        brandLogo.addEventListener('click', goHome);
+    </script>
+
+</body>
+</html>
