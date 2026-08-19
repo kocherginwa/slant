@@ -45,7 +45,7 @@
 
             <!-- Profile Section -->
             <section id="bio">
-                <div class="picture-frame profile-frame" id="profileFrame">
+                <div class="picture-frame profile-frame reveal-on-scroll" id="profileFrame">
                     <img src="vadym.jpg" alt="Vadym" class="profile-pic">
                     <div class="box bio-box">
                         <h2 class="card-header" data-i18n="bioHeading">Bio</h2>
@@ -111,13 +111,13 @@
             <!-- Picture Frame Section -->
             <section id="future">
                 <h2 data-i18n="futureHeading">The Future belongs to you</h2>
-                <div class="picture-frame">
+                <div class="picture-frame reveal-on-scroll">
                     <video controls>
                         <source src="parpvideo.mp4" type="video/mp4">
                         <span data-i18n="videoFallback">Your browser does not support the video tag.</span>
                     </video>
                 </div>
-                <div class="picture-frame">
+                <div class="picture-frame reveal-on-scroll">
                     <img src="https://via.placeholder.com/600x300/4CAF50/FFFFFF?text=Nature+Inspired+Image" alt="Placeholder Image" class="hidden-placeholder" data-i18n-alt="placeholderImgAlt">
                     <img src="slant.png" alt="Slant" height="100">
                 </div>
@@ -189,14 +189,33 @@
 
     <!-- Simple script for hamburger menu toggle -->
     <script>
+        // Prevent the browser from restoring the previous scroll position on refresh
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        window.scrollTo(0, 0);
+
         const hamburgerBtn = document.getElementById('hamburgerBtn');
         const navMenu = document.getElementById('navMenu');
 
         hamburgerBtn.addEventListener('click', () => {
             navMenu.classList.toggle('active');
+            hamburgerBtn.classList.toggle('active');
         });
 
         document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Reveal the Bio block with a slight move/fade once it scrolls into view
+        const revealTargets = document.querySelectorAll('.reveal-on-scroll');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+        revealTargets.forEach(el => revealObserver.observe(el));
 
         // Translations: add a new language by adding another entry here (a matching button is created automatically).
         const translations = {
@@ -318,6 +337,8 @@
             event.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
             activateLink(homeLink);
+            navMenu.classList.remove('active');
+            hamburgerBtn.classList.remove('active');
         }
 
         navLinks.forEach(link => {
@@ -328,6 +349,27 @@
             }
         });
         brandLogo.addEventListener('click', goHome);
+
+        // Scrollspy: highlight whichever nav item's section is currently at the top of the viewport,
+        // so scrolling with the burger menu open keeps the active item in sync without needing a click.
+        const scrollSpyTargets = Array.from(navLinks)
+            .map(link => ({ link, el: document.getElementById(link.getAttribute('href').slice(1)) }))
+            .filter(target => target.el);
+
+        function updateActiveOnScroll() {
+            const headerHeight = document.querySelector('.site-header').offsetHeight;
+            let current = homeLink;
+            scrollSpyTargets.forEach(({ link, el }) => {
+                if (el.getBoundingClientRect().top <= headerHeight + 20) {
+                    current = link;
+                }
+            });
+            activateLink(current);
+        }
+
+        window.addEventListener('scroll', () => {
+            requestAnimationFrame(updateActiveOnScroll);
+        }, { passive: true });
     </script>
 
 </body>
