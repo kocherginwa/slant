@@ -52,8 +52,8 @@
                         <p data-i18n-html="bioTextHtml">I am a product enthusiast, seasoned manager and former entrepreneur.<br>
                         After building and running businesses in other countries I am keen and eager to learn from scratch how to do it in Poland.<br>
                         My interest and focus is in enterprise resources management, investment, AI, and early kids education.<br>
-                        I like when people surrounding me prosper and give back to their local communities.<br>
-                        Currently working on the project in a stealth mode. </p>
+                        I like when people surrounding me prosper.
+                        Currently I am working on a new project in a stealth mode.</p>
                     </div>
                 </div>
             </section>
@@ -340,24 +340,37 @@
             activateLink(homeLink);
             navMenu.classList.remove('active');
             hamburgerBtn.classList.remove('active');
+            suppressScrollSpy = true;
         }
 
         navLinks.forEach(link => {
             if (link === homeLink) {
                 link.addEventListener('click', goHome);
             } else {
-                link.addEventListener('click', () => activateLink(link));
+                link.addEventListener('click', () => {
+                    activateLink(link);
+                    suppressScrollSpy = true;
+                });
             }
         });
         brandLogo.addEventListener('click', goHome);
 
         // Scrollspy: highlight whichever nav item's section is currently at the top of the viewport,
         // so scrolling with the burger menu open keeps the active item in sync without needing a click.
+        // Suppressed right after a menu click so the click's own jump-scroll can't immediately override
+        // the selection (e.g. Social sitting near the page bottom can leave Future also satisfying the
+        // threshold); it resumes only once the user actually starts scrolling again.
+        let suppressScrollSpy = false;
+        ['wheel', 'touchmove', 'keydown'].forEach(evt => {
+            window.addEventListener(evt, () => { suppressScrollSpy = false; }, { passive: true });
+        });
+
         const scrollSpyTargets = Array.from(navLinks)
             .map(link => ({ link, el: document.getElementById(link.getAttribute('href').slice(1)) }))
             .filter(target => target.el);
 
         function updateActiveOnScroll() {
+            if (suppressScrollSpy) return;
             const headerHeight = document.querySelector('.site-header').offsetHeight;
             let current = homeLink;
             scrollSpyTargets.forEach(({ link, el }) => {
